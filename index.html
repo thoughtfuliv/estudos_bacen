@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7e9ef">
+  <meta name="description" content="Diário de estudos para Auditor do Banco Central — Perfil 3: Inteligência de Dados.">
+  <title>Diário de Estudos · BACEN Perfil 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Diário de Estudos">
+        <span class="brand-mark">✳</span><span>meu<span class="brand-light">diário</span><small>DE ESTUDOS</small></span>
+      </a>
+      <div class="exam-label">PREPARAÇÃO PARA</div>
+      <div class="exam-name">Auditor do Banco Central</div>
+      <div class="profile-pill">PERFIL 3 · INTELIGÊNCIA DE DADOS</div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> Visão geral</button>
+        <button class="nav-link" data-view="subjects"><span>▤</span> Matérias</button>
+        <button class="nav-link" data-view="routine"><span>◷</span> Planejamento</button>
+        <button class="nav-link" data-view="log"><span>＋</span> Registrar estudo</button>
+        <button class="nav-link" data-view="history"><span>☷</span> Histórico</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="exam-countdown"><span>PROVA OBJETIVA E DISCURSIVA</span><strong id="countdown">—</strong><small>11 de abril de 2027</small></div>
+        <button class="nav-link" id="theme-toggle"><span>◐</span> Alternar tema</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="today-label">SEU ESPAÇO DE ESTUDOS</div><h1 id="page-title">Visão geral</h1></div>
+        <div class="top-actions"><span class="save-indicator" id="save-indicator">● Salvo neste dispositivo</span><button class="avatar" title="Perfil">E</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><h2>Um passo de cada vez. <span>Você chega lá.</span></h2><p>Acompanhe sua preparação para o concurso do Banco Central.</p></div><button class="primary" data-go="log">＋ Registrar estudo</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon pink">◷</div><span>HORAS ESTUDADAS</span><strong id="total-hours">0h</strong><small>Tempo acumulado</small></article>
+          <article class="stat-card"><div class="stat-icon lilac">▤</div><span>QUESTÕES RESOLVIDAS</span><strong id="total-questions">0</strong><small>Questões registradas</small></article>
+          <article class="stat-card"><div class="stat-icon peach">↗</div><span>APROVEITAMENTO</span><strong id="accuracy">0%</strong><small>Acertos sobre questões</small></article>
+          <article class="stat-card"><div class="stat-icon mint">✓</div><span>SESSÕES</span><strong id="total-sessions">0</strong><small>Registros concluídos</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel progress-panel"><div class="panel-heading"><div><span class="eyebrow">PANORAMA</span><h3>Progresso do edital</h3></div><strong id="topic-progress-label">0%</strong></div><div class="progress-track"><div id="topic-progress-bar"></div></div><p class="muted" id="topic-progress-detail">0 de 0 tópicos concluídos</p><div class="subject-progress-list" id="dashboard-subjects"></div></article>
+          <article class="panel focus-panel"><span class="eyebrow">DISTRIBUIÇÃO DA PROVA</span><h3>Onde concentrar energia</h3><p class="muted">Pontuação prevista no Perfil 3.</p><div id="weight-list"></div><div class="total-points"><span>Total da objetiva</span><strong>90 pontos</strong></div></article>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">ROTINA SUGERIDA</span><h3>Sua semana de estudos</h3></div><button class="text-button" data-go="routine">Ver planejamento →</button></div><div class="week-strip" id="week-strip"></div></div>
+      </section>
+
+      <section class="view" id="view-subjects">
+        <div class="section-intro"><div><h2>Matérias e conteúdos</h2><p>Marque os tópicos conforme avançar no edital. Acompanhe o peso de cada disciplina.</p></div><div class="filter-wrap"><input id="subject-search" type="search" placeholder="Buscar matéria ou tópico..." aria-label="Buscar matéria"></div></div>
+        <div class="subject-summary" id="subject-summary"></div>
+        <div class="subjects-grid" id="subjects-grid"></div>
+      </section>
+
+      <section class="view" id="view-routine">
+        <div class="section-intro"><div><h2>Planejamento</h2><p>Uma sugestão inicial de rotina, considerando 3 horas por dia e 6 dias por semana.</p></div></div>
+        <div class="notice"><strong>Personalize a carga horária:</strong> esta rotina é uma referência inicial. Ajuste os blocos de acordo com sua disponibilidade real.</div>
+        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">CICLO SEMANAL</span><h3>Distribuição das disciplinas</h3></div><span class="muted">Domingo: descanso</span></div><div class="routine-list" id="routine-list"></div></div>
+        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">CRONOGRAMA</span><h3>Etapas até a prova</h3></div></div><div class="timeline" id="timeline"></div></div>
+      </section>
+
+      <section class="view" id="view-log">
+        <div class="section-intro"><div><h2>Registrar sessão de estudo</h2><p>Registre o que estudou para manter seu histórico e acompanhar sua evolução.</p></div></div>
+        <div class="form-layout"><form class="panel study-form" id="study-form">
+          <label>Data<input type="date" id="study-date" required></label>
+          <label>Matéria<select id="study-subject" required></select></label>
+          <label>Conteúdo estudado<input type="text" id="study-topic" placeholder="Ex.: Modelagem relacional" required maxlength="120"></label>
+          <div class="form-row"><label>Tempo (minutos)<input type="number" id="study-minutes" min="1" max="1440" value="60" required></label><label>Questões resolvidas<input type="number" id="study-questions" min="0" value="0" required></label></div>
+          <label>Questões acertadas<input type="number" id="study-correct" min="0" value="0" required></label>
+          <label>Observações<textarea id="study-notes" rows="3" placeholder="Dificuldades, pontos para revisar..."></textarea></label>
+          <p class="form-error" id="form-error" role="alert"></p><button class="primary" type="submit">Salvar sessão de estudo</button>
+        </form><aside class="panel form-tip"><div class="tip-icon">✎</div><h3>Consistência vale mais que intensidade.</h3><p>Registre também sessões curtas. O histórico ajuda a identificar matérias que precisam de mais atenção.</p><hr><strong>Dica de estudo</strong><p>Combine teoria, resolução de questões e revisão ativa. Faça revisões periódicas dos assuntos com menor aproveitamento.</p></aside></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="section-intro"><div><h2>Histórico de estudos</h2><p>Todos os registros feitos neste dispositivo.</p></div><button class="secondary" id="export-csv">↓ Exportar CSV</button></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>DATA</th><th>MATÉRIA</th><th>CONTEÚDO</th><th>TEMPO</th><th>QUESTÕES</th><th>ACERTOS</th><th></th></tr></thead><tbody id="history-body"></tbody></table></div><div class="empty-state" id="history-empty">Nenhuma sessão registrada ainda.</div></div>
+        <div class="danger-zone"><div><strong>Gerenciar seus dados</strong><p>Os dados ficam salvos no armazenamento local deste navegador.</p></div><button class="danger-button" id="clear-data">Apagar todos os registros</button></div>
+      </section>
+      <footer>Feito para manter sua preparação organizada. <span>Seus dados ficam no seu navegador.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
